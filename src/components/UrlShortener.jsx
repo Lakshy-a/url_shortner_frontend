@@ -28,7 +28,7 @@ const UrlShortener = () => {
     setError('');
 
     try {
-      const response = axios.post('http://localhost:5000/api/create', { url: originalUrl });
+      const response = axios.post(`${import.meta.env.VITE_BACKEND_API_URL}/api/create`, { url: originalUrl });
       const { data } = await response;
       if (!data || !data.shortUrl) {
         throw new Error('Invalid response from server');
